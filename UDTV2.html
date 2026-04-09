@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Univers Djolof TV – L'information au cœur du Djolof</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #1a6b3a;
+      --green-mid: #2d8b52;
+      --green-light: #e6f4ec;
+      --gold: #c9a227;
+      --gold-light: #f5e9c0;
+      --ink: #141414;
+      --gray: #6b6b6b;
+      --offwhite: #faf8f3;
+      --white: #ffffff;
+      --red: #c0392b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Source Serif 4', serif;
+      background: var(--offwhite);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--green);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 6px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: var(--gold); text-decoration: none; }
+    .topbar .ticker { overflow: hidden; width: 60%; }
+    .ticker-text {
+      display: inline-block;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--white);
+      border-bottom: 4px solid var(--green);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-decoration: none;
+    }
+    .logo-main {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      color: var(--green);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .logo-main span { color: var(--gold); }
+    .logo-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    nav {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover, nav a.active {
+      background: var(--green);
+      color: #fff;
+    }
+    .header-contact {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.82rem;
+      color: var(--gray);
+      text-align: right;
+      line-height: 1.6;
+    }
+    .header-contact a { color: var(--green); text-decoration: none; font-weight: 700; }
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #0e4526 60%, #1a5c34 100%);
+      color: #fff;
+      padding: 56px 24px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+    }
+    .hero-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+    .hero-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-btn:hover { background: #e0b430; transform: translateY(-2px); }
+    .hero-image-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-news-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      padding: 14px 18px;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+    .hero-news-card:hover { background: rgba(255,255,255,0.18); }
+    .hero-news-card .cat {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .hero-news-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .hero-news-card .date {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      margin-top: 6px;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .page-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green);
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 8px;
+      margin-bottom: 28px;
+      display: inline-block;
+    }
+
+    /* ── A LA UNE ── */
+    .une-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .une-main {
+      background: var(--white);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .une-main:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+    .une-main .img-placeholder {
+      height: 280px;
+      background: linear-gradient(135deg, #1a6b3a 0%, #2d8b52 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+    .une-main .card-body { padding: 24px; }
+    .une-side { display: flex; flex-direction: column; gap: 16px; }
+    .side-card {
+      background: var(--white);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .side-card:hover { transform: translateX(4px); }
+    .side-card .img-sm {
+      width: 90px;
+      min-height: 90px;
+      background: linear-gradient(135deg, #0e4526, #1a6b3a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .side-card .card-body { padding: 12px 14px; flex: 1; }
+
+    /* ── NEWS GRID ── */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    .news-card {
+      background: var(--white);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .news-card .img-ph {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .c1 { background: linear-gradient(135deg, #1a6b3a, #2d8b52); }
+    .c2 { background: linear-gradient(135deg, #0e4526, #1a6b3a); }
+    .c3 { background: linear-gradient(135deg, #c9a227, #e8c245); }
+    .c4 { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+    .c5 { background: linear-gradient(135deg, #1a3a6b, #2d5288); }
+    .c6 { background: linear-gradient(135deg, #5a2d82, #7b4ea3); }
+    .news-card .card-body { padding: 16px 18px 20px; }
+    .cat-badge {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+    .cat-politique { background: var(--green-light); color: var(--green); }
+    .cat-societe { background: #e8f0fe; color: #1a5276; }
+    .cat-economie { background: var(--gold-light); color: #7d6000; }
+    .cat-sport { background: #fdecea; color: var(--red); }
+    .cat-culture { background: #f3e8ff; color: #5a2d82; }
+    .cat-local { background: #e6f4ec; color: var(--green); }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .card-excerpt {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .card-meta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-top: 12px;
+      letter-spacing: 0.04em;
+    }
+    .card-meta strong { color: var(--green); }
+
+    /* ── COLUMNS ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    /* ── SIDEBAR WIDGETS ── */
+    .widget {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 24px;
+    }
+    .widget-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      border-bottom: 2px solid var(--green-light);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .mini-news { border-bottom: 1px solid #f0f0f0; padding-bottom: 12px; margin-bottom: 12px; cursor: pointer; }
+    .mini-news:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .mini-news h4 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      transition: color 0.2s;
+    }
+    .mini-news:hover h4 { color: var(--green); }
+    .mini-news .meta { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; color: var(--gray); margin-top: 4px; }
+
+    /* Contact widget */
+    .contact-widget {
+      background: var(--green);
+      color: #fff;
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(26,107,58,0.3);
+    }
+    .contact-widget h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+    .contact-line .icon { font-size: 1.1rem; }
+    .contact-line a { color: var(--gold); text-decoration: none; font-weight: 700; }
+    .contact-line a:hover { text-decoration: underline; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: linear-gradient(135deg, var(--ink) 0%, #2a2a2a 100%);
+      color: #fff;
+      padding: 40px 24px;
+      text-align: center;
+      margin: 32px 0;
+      border-radius: 8px;
+    }
+    .newsletter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .newsletter p { opacity: 0.7; margin-bottom: 24px; }
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 460px;
+      margin: 0 auto;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .newsletter-form input {
+      flex: 1;
+      border: none;
+      padding: 13px 18px;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .newsletter-form button {
+      background: var(--gold);
+      border: none;
+      color: var(--ink);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .newsletter-form button:hover { background: #e0b430; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.75);
+      padding: 48px 24px 24px;
+      margin-top: 48px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand .logo-main { font-size: 1.8rem; }
+    .footer-brand .logo-sub { color: rgba(255,255,255,0.4); }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-top: 12px; }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.35);
+    }
+
+
+    /* ── SOCIAL BUTTONS ── */
+    .social-bar {
+      background: var(--ink);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      align-items: center;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .social-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+    .social-btn.facebook { background: #1877f2; color: #fff; }
+    .social-btn.youtube { background: #ff0000; color: #fff; }
+    .social-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .social-follow { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .social-follow a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 4px;
+      transition: opacity 0.2s, transform 0.2s;
+      color: #fff;
+    }
+    .social-follow a:hover { opacity: 0.85; transform: translateX(4px); }
+    .social-follow a.fb { background: #1877f2; }
+    .social-follow a.yt { background: #ff0000; }
+    .social-follow a svg { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
+
+    /* ── RESPONSIVE MOBILE ── */
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .une-grid, .two-col, .footer-inner { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-image-side { display: none; }
+      .header-contact { display: none; }
+      nav { gap: 2px; flex-wrap: wrap; }
+      nav a { padding: 5px 10px; font-size: 0.82rem; }
+      .page-wrap { padding: 24px 16px; }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      /* Topbar */
+      .topbar { flex-direction: column; gap: 4px; padding: 6px 12px; font-size: 0.72rem; }
+      .topbar .ticker { width: 100%; }
+
+      /* Social bar */
+      .social-bar { flex-wrap: wrap; gap: 8px; padding: 8px 12px; justify-content: center; }
+      .social-btn { font-size: 0.78rem; padding: 7px 14px; }
+
+      /* Header */
+      header { padding: 0 12px; position: relative; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 0; }
+      .logo-main { font-size: 1.5rem !important; }
+      .logo-sub { font-size: 0.65rem; }
+      nav { gap: 4px; }
+      nav a { padding: 5px 9px; font-size: 0.75rem; }
+
+      /* Hero */
+      .hero { padding: 32px 16px 28px; }
+      .hero h1 { font-size: 1.6rem; }
+      .hero p { font-size: 0.92rem; }
+      .hero-btn { padding: 10px 20px; font-size: 0.82rem; }
+
+      /* Page layout */
+      .page-wrap { padding: 20px 12px; }
+      .section-title { font-size: 1.25rem; }
+
+      /* Cards */
+      .une-grid, .news-grid, .two-col, .footer-inner { grid-template-columns: 1fr; }
+      .une-main .img-placeholder { height: 180px; font-size: 3rem; }
+      .une-main .card-body { padding: 16px; }
+      .card-title { font-size: 0.95rem !important; }
+      .card-excerpt { font-size: 0.82rem; }
+
+      /* Side cards */
+      .side-card .img-sm { width: 72px; min-height: 72px; font-size: 1.5rem; }
+      .side-card .card-body { padding: 10px 12px; }
+
+      /* News grid */
+      .news-card .img-ph { height: 130px; font-size: 2.2rem; }
+      .news-card .card-body { padding: 12px 14px 16px; }
+
+      /* Widgets / articles */
+      .widget { padding: 14px; }
+      .widget > div > div[style*="2.5rem"] { font-size: 1.8rem !important; }
+
+      /* Contact widget */
+      .contact-widget { padding: 18px; }
+      .contact-widget h3 { font-size: 1rem; }
+      .contact-line { font-size: 0.82rem; }
+      .social-follow a { font-size: 0.82rem; padding: 9px 12px; }
+
+      /* Newsletter */
+      .newsletter { padding: 28px 16px; border-radius: 6px; }
+      .newsletter h2 { font-size: 1.3rem; }
+      .newsletter-form { flex-direction: column; border-radius: 4px; }
+      .newsletter-form input { padding: 12px 14px; font-size: 0.88rem; }
+      .newsletter-form button { padding: 12px 14px; font-size: 0.88rem; }
+
+      /* Footer */
+      footer { padding: 32px 16px 16px; }
+      .footer-inner { gap: 24px; }
+      .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
+    }
+
+    /* Very small phones */
+    @media (max-width: 360px) {
+      .logo-main { font-size: 1.25rem !important; }
+      nav a { padding: 4px 7px; font-size: 0.7rem; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>📍 Dahra, Sénégal &nbsp;|&nbsp; <a href="tel:771627535">📞 77 162 75 35</a> &nbsp;|&nbsp; <a href="/cdn-cgi/l/email-protection#761f18101936121c191a19101715020358181302">✉ gue.udtv@gmail.com</a></span>
+  <div class="ticker"><span class="ticker-text">🔴 EN DIRECT : Suivez toute l'actualité du Djolof et du Sénégal en temps réel sur Univers Djolof TV &nbsp;•&nbsp; Politique, Société, Économie, Culture, Sport &nbsp;•&nbsp; Votre source d'information fiable à Dahra &nbsp;•&nbsp;</span></div>
+</div>
+
+
+<!-- SOCIAL BAR -->
+<div class="social-bar">
+  <span style="color:rgba(255,255,255,0.5); font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; margin-right:8px;">Suivez-nous :</span>
+  <a href="https://www.facebook.com/1UDtv/directory_contact_info" target="_blank" class="social-btn facebook">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    Facebook
+  </a>
+  <a href="https://www.youtube.com/channel/UCQMuas5RFv2kGlOKYOSSuZg" target="_blank" class="social-btn youtube">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+    YouTube
+  </a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-main" style="font-size:1.7rem;">Univers Djolof<span>TV</span></div>
+      <div class="logo-sub">L'information au cœur du Djolof</div>
+    </a>
+    <nav>
+      <a href="#" class="active">Accueil</a>
+      <a href="#">Politique</a>
+      <a href="#">Société</a>
+      <a href="#">Économie</a>
+      <a href="#">Local</a>
+      <a href="#">Sport</a>
+      <a href="#">Culture</a>
+    </nav>
+    <div class="header-contact">
+      📞 <a href="tel:771627535">77 162 75 35</a><br>
+      📍 Dahra &nbsp;|&nbsp; <a href="/cdn-cgi/l/email-protection#f0999e969fb0949a9f9c9f9691938485de9e9584">gue.udtv@gmail.com</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label">🇸🇳 Votre journal en ligne — Dahra, Sénégal</div>
+      <h1>L'Actualité du Djolof, En Temps Réel</h1>
+      <p>Univers Djolof TV vous apporte toutes les informations locales, nationales et internationales. Restez connectés à l'actualité de Dahra et du Djolof.</p>
+      <a href="#actualites" class="hero-btn">Lire les dernières actus →</a>
+    </div>
+    <div class="hero-image-side">
+      <div class="hero-news-card">
+        <div class="cat">🔴 À la Une</div>
+        <h3>Conseil Municipal de Dahra : les décisions importantes de la session extraordinaire</h3>
+        <div class="date">6 Avril 2026 · 14h30</div>
+      </div>
+      <div class="hero-news-card">
+        <div class="cat">💼 Économie</div>
+        <h3>Le marché hebdomadaire de Dahra enregistre une hausse des activités commerciales</h3>
+        <div class="date">6 Avril 2026 · 11h15</div>
+      </div>
+      <div class="hero-news-card">
+        <div class="cat">⚽ Sport</div>
+        <h3>Football régional : le club de Dahra s'impose face aux équipes du Ferlo</h3>
+        <div class="date">5 Avril 2026 · 20h00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrap" id="actualites">
+
+  <!-- À LA UNE -->
+  <div class="fade-up">
+    <h2 class="section-title">À la Une</h2>
+    <div class="une-grid">
+      <div class="une-main">
+        <div class="img-placeholder">🏛️</div>
+        <div class="card-body">
+          <span class="cat-badge cat-politique">Politique</span>
+          <div class="card-title" style="font-size:1.35rem;">Élections locales : les candidats du Djolof annoncent leurs programmes pour le développement de la région</div>
+          <div class="card-excerpt">La course aux élections locales s'intensifie dans le Djolof. Plusieurs candidats ont présenté leurs programmes axés sur le développement agricole, l'éducation et les infrastructures routières de la zone...</div>
+          <div class="card-meta">🕐 Il y a 2 heures &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+        </div>
+      </div>
+      <div class="une-side">
+        <div class="side-card">
+          <div class="img-sm">🌾</div>
+          <div class="card-body">
+            <span class="cat-badge cat-economie">Économie</span>
+            <div class="card-title">Campagne arachidière : bilan positif pour les agriculteurs du Djolof</div>
+            <div class="card-meta">🕐 Il y a 4h</div>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="img-sm">🏫</div>
+          <div class="card-body">
+            <span class="cat-badge cat-societe">Société</span>
+            <div class="card-title">Rentrée scolaire : nouvelles infrastructures inaugurées à Dahra</div>
+            <div class="card-meta">🕐 Il y a 6h</div>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="img-sm">💧</div>
+          <div class="card-body">
+            <span class="cat-badge cat-local">Local</span>
+            <div class="card-title">Accès à l'eau : un nouveau forage mis en service dans le village de Barkedji</div>
+            <div class="card-meta">🕐 Il y a 8h</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DERNIÈRES INFOS -->
+  <div class="fade-up">
+    <h2 class="section-title">Dernières Informations</h2>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="img-ph c1">🗳️</div>
+        <div class="card-body">
+          <span class="cat-badge cat-politique">Politique</span>
+          <div class="card-title">Le Préfet de Linguère en visite officielle à Dahra pour évaluer les projets en cours</div>
+          <div class="card-excerpt">Une délégation préfectorale a effectué une tournée d'inspection dans les différents quartiers...</div>
+          <div class="card-meta">🕐 Aujourd'hui, 10h15 &nbsp;·&nbsp; <strong>Redaction</strong></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="img-ph c2">🎓</div>
+        <div class="card-body">
+          <span class="cat-badge cat-societe">Société</span>
+          <div class="card-title">BFEM 2026 : les élèves de Dahra se préparent pour les examens de fin d'année</div>
+          <div class="card-excerpt">Les établissements scolaires de Dahra intensifient les révisions à l'approche des examens nationaux...</div>
+          <div class="card-meta">🕐 Aujourd'hui, 09h00 &nbsp;·&nbsp; <strong>Redaction</strong></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="img-ph c3">💰</div>
+        <div class="card-body">
+          <span class="cat-badge cat-economie">Économie</span>
+          <div class="card-title">Foire commerciale de Dahra : plus de 200 exposants attendus cette saison</div>
+          <div class="card-excerpt">La foire annuelle prend de l'ampleur avec la participation de commerçants venus de tout le Sénégal...</div>
+          <div class="card-meta">🕐 Hier, 18h30 &nbsp;·&nbsp; <strong>Redaction</strong></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="img-ph c4">⚽</div>
+        <div class="card-body">
+          <span class="cat-badge cat-sport">Sport</span>
+          <div class="card-title">Navétane Djolof 2026 : le calendrier officiel des matchs dévoilé</div>
+          <div class="card-excerpt">Les organisateurs du tournoi interquartiers ont publié le programme complet de la compétition...</div>
+          <div class="card-meta">🕐 Hier, 16h00 &nbsp;·&nbsp; <strong>Sport</strong></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="img-ph c5">🏥</div>
+        <div class="card-body">
+          <span class="cat-badge cat-societe">Santé</span>
+          <div class="card-title">Campagne de vaccination : le district sanitaire de Dahra atteint ses objectifs</div>
+          <div class="card-excerpt">Les équipes de santé communautaire ont couvert l'ensemble des villages du département...</div>
+          <div class="card-meta">🕐 Hier, 14h00 &nbsp;·&nbsp; <strong>Redaction</strong></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="img-ph c6">🎭</div>
+        <div class="card-body">
+          <span class="cat-badge cat-culture">Culture</span>
+          <div class="card-title">Festival des arts du Djolof : un rendez-vous culturel incontournable en mai</div>
+          <div class="card-excerpt">La quatrième édition du festival mettra en valeur la richesse culturelle du Djolof avec musique, danse et artisanat...</div>
+          <div class="card-meta">🕐 05/04/2026 &nbsp;·&nbsp; <strong>Culture</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 COLONNES : Actualités + Sidebar -->
+  <div class="two-col fade-up">
+    <!-- GAUCHE -->
+    <div>
+      <h2 class="section-title">Actualités Locales</h2>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🌊</div>
+          <div>
+            <span class="cat-badge cat-local">Local</span>
+            <div class="card-title">Inondations dans certains quartiers de Dahra : les autorités mobilisées pour venir en aide aux sinistrés</div>
+            <div class="card-excerpt">Les fortes pluies des dernières semaines ont causé des dégâts dans plusieurs quartiers bas de Dahra. Le préfet a annoncé un plan d'urgence pour reloger les familles affectées et remettre en état les voies dégradées.</div>
+            <div class="card-meta">🕐 03/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🛣️</div>
+          <div>
+            <span class="cat-badge cat-economie">Infrastructure</span>
+            <div class="card-title">Route Dahra–Linguère : les travaux de bitumage bientôt lancés selon le ministère des Infrastructures</div>
+            <div class="card-excerpt">Le gouvernement a confirmé l'inscription du projet de bitumage de l'axe Dahra–Linguère dans le budget 2026. Une annonce très attendue par les populations du Djolof qui souffrent depuis des années de l'état dégradé de cette route.</div>
+            <div class="card-meta">🕐 02/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🕌</div>
+          <div>
+            <span class="cat-badge cat-culture">Religion</span>
+            <div class="card-title">Grand Magal de Touba : les délégations du Djolof se préparent pour le pèlerinage annuel</div>
+            <div class="card-excerpt">Les associations et dahiras de la région de Dahra s'organisent pour assurer la mobilisation et le déplacement des pèlerins vers Touba lors du Grand Magal. Des caravanes sont en cours d'organisation.</div>
+            <div class="card-meta">🕐 01/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- SECTION : Politique Nationale -->
+      <h2 class="section-title" style="margin-top:32px;">Politique Nationale</h2>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🏛️</div>
+          <div>
+            <span class="cat-badge cat-politique">Politique</span>
+            <div class="card-title">Le Président lance un vaste programme de décentralisation au Sénégal</div>
+            <div class="card-excerpt">Le chef de l'État a annoncé un renforcement des pouvoirs des collectivités territoriales. Les régions comme le Djolof bénéficieront de budgets plus importants pour financer leurs projets de développement dès 2027.</div>
+            <div class="card-meta">🕐 07/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🗳️</div>
+          <div>
+            <span class="cat-badge cat-politique">Politique</span>
+            <div class="card-title">Assemblée nationale : le projet de loi sur le foncier rural crée un vif débat</div>
+            <div class="card-excerpt">La réforme du code foncier rural a été au cœur des discussions à l'Assemblée cette semaine. Les élus des zones agricoles comme le Djolof s'inquiètent des impacts sur les petits exploitants et les communautés rurales.</div>
+            <div class="card-meta">🕐 06/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" style="margin-bottom:32px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🤝</div>
+          <div>
+            <span class="cat-badge cat-politique">Diplomatie</span>
+            <div class="card-title">Sénégal-Mauritanie : accord pour le développement pastoral transfrontalier signé</div>
+            <div class="card-excerpt">Les deux pays ont signé un accord bilatéral facilitant les mouvements des éleveurs dans les zones frontalières. Le Djolof, région d'élevage par excellence, est directement concerné et des milliers de familles pastorales en bénéficieront.</div>
+            <div class="card-meta">🕐 05/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION : Économie -->
+      <h2 class="section-title">Économie &amp; Agriculture</h2>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🌾</div>
+          <div>
+            <span class="cat-badge cat-economie">Agriculture</span>
+            <div class="card-title">Prix de l'arachide 2026 : les producteurs du Djolof satisfaits du tarif officiel fixé à 305 F CFA/kg</div>
+            <div class="card-excerpt">Le gouvernement a fixé le prix officiel d'achat de l'arachide à 305 francs CFA le kilogramme. Une décision saluée par les producteurs du Djolof qui réclamaient une revalorisation pour couvrir leurs coûts d'exploitation.</div>
+            <div class="card-meta">🕐 07/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🐄</div>
+          <div>
+            <span class="cat-badge cat-economie">Élevage</span>
+            <div class="card-title">Nouveau forage à Rewane : l'accès à l'eau facilité pour les éleveurs du Ferlo</div>
+            <div class="card-excerpt">L'inauguration d'un nouveau forage pastoral à Rewane améliore les conditions d'élevage dans cette zone semi-aride. Les éleveurs peuls qui parcourent des centaines de km pour abreuver leurs troupeaux bénéficient désormais d'un accès facilité.</div>
+            <div class="card-meta">🕐 04/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" style="margin-bottom:32px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🏪</div>
+          <div>
+            <span class="cat-badge cat-economie">Commerce</span>
+            <div class="card-title">Microfinance : une nouvelle caisse ouvre à Dahra pour soutenir les petits commerçants</div>
+            <div class="card-excerpt">Une institution de microfinance propose des prêts à taux préférentiels aux commerçants et artisans de Dahra. Plus de 300 dossiers ont été déposés lors des premières semaines, témoignant d'un fort besoin de financement local.</div>
+            <div class="card-meta">🕐 03/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION : Société -->
+      <h2 class="section-title">Société &amp; Éducation</h2>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">📚</div>
+          <div>
+            <span class="cat-badge cat-societe">Éducation</span>
+            <div class="card-title">Lycée de Dahra : 74% de réussite au BAC blanc, les élèves bien préparés pour juin</div>
+            <div class="card-excerpt">Les résultats du baccalauréat blanc au Lycée de Dahra sont encourageants. Avec 74% de réussite, enseignants et élèves sont optimistes pour juin 2026. Des cours de soutien intensifs sont organisés pour les élèves en difficulté.</div>
+            <div class="card-meta">🕐 06/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🏥</div>
+          <div>
+            <span class="cat-badge cat-societe">Santé</span>
+            <div class="card-title">Hôpital de Linguère : l'extension de la maternité améliore la prise en charge des femmes du Djolof</div>
+            <div class="card-excerpt">L'hôpital de Linguère a inauguré une extension de sa maternité avec 20 nouveaux lits et un bloc opératoire modernisé. Cette infrastructure réduit considérablement les évacuations vers Dakar pour les femmes de tout le Djolof.</div>
+            <div class="card-meta">🕐 05/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" style="margin-bottom:32px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">👩‍💼</div>
+          <div>
+            <span class="cat-badge cat-societe">Société</span>
+            <div class="card-title">150 femmes de Dahra formées en entrepreneuriat grâce à un programme de l'ANPEJ</div>
+            <div class="card-excerpt">150 femmes de Dahra ont suivi des formations en gestion d'entreprise, transformation agroalimentaire et commerce numérique. Des kits de démarrage seront remis aux meilleures participantes à la fin du programme.</div>
+            <div class="card-meta">🕐 04/04/2026 &nbsp;·&nbsp; <strong>Univers Djolof TV</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION : Sport -->
+      <h2 class="section-title">Sport</h2>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">⚽</div>
+          <div>
+            <span class="cat-badge cat-sport">Football</span>
+            <div class="card-title">Coupe du Sénégal : le FC Dahra s'impose 2-1 et se qualifie pour les demi-finales</div>
+            <div class="card-excerpt">Au stade municipal de Dahra devant un public en délire, le FC Dahra a éliminé l'AS Louga 2 buts à 1. Le buteur Moussa Diallo, auteur d'un doublé, est porté en héros. La rencontre s'est jouée dans une atmosphère électrique.</div>
+            <div class="card-meta">🕐 07/04/2026 &nbsp;·&nbsp; <strong>Sport</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🏋️</div>
+          <div>
+            <span class="cat-badge cat-sport">Lutte</span>
+            <div class="card-title">Lutte traditionnelle : Balla Ndoye de Dahra conserve son titre de champion régional du Djolof</div>
+            <div class="card-excerpt">Surnommé "Le Lion du Djolof", Balla Ndoye a dominé tous ses adversaires lors du tournoi de l'arène de Dahra et remporte le titre pour la deuxième année consécutive. Une grande fête populaire a célébré sa victoire.</div>
+            <div class="card-meta">🕐 06/04/2026 &nbsp;·&nbsp; <strong>Sport</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget" style="margin-bottom:32px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; cursor:pointer;">
+          <div style="font-size:2.5rem; flex-shrink:0;">🏃</div>
+          <div>
+            <span class="cat-badge cat-sport">Athlétisme</span>
+            <div class="card-title">Cross scolaire : les élèves du Djolof brillent aux championnats régionaux de Thiès</div>
+            <div class="card-excerpt">La délégation du département de Linguère a réalisé d'excellentes performances à Thiès avec 3 médailles d'or et 2 d'argent. Des élèves de Dahra et Linguère confirment le potentiel athlétique de la jeunesse du Djolof.</div>
+            <div class="card-meta">🕐 05/04/2026 &nbsp;·&nbsp; <strong>Sport</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="newsletter">
+        <h2>📨 Restez Informés</h2>
+        <p>Recevez les dernières actualités du Djolof directement dans votre boîte mail</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Votre adresse email..." />
+          <button>S'abonner</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DROITE : SIDEBAR -->
+    <div>
+      <!-- Contact -->
+      <div class="contact-widget">
+        <h3>📞 Contactez-Nous</h3>
+        <div class="contact-line"><span class="icon">📱</span><a href="tel:771627535">77 162 75 35</a></div>
+        <div class="contact-line"><span class="icon">✉️</span><a href="/cdn-cgi/l/email-protection#6c05020a032c08060300030a0d0f181942020918">gue.udtv@gmail.com</a></div>
+        <div class="contact-line"><span class="icon">📍</span><span>Dahra, Djolof — Sénégal</span></div>
+        <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.2); font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; opacity:0.8;">Pour vos communiqués, annonces et publicités, contactez notre rédaction.</div>
+        <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.2);">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-bottom:10px;">Nos réseaux sociaux</div>
+          <div class="social-follow">
+            <a href="https://www.facebook.com/1UDtv/directory_contact_info" target="_blank" class="fb">
+              <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Univers Djolof TV — Facebook
+            </a>
+            <a href="https://www.youtube.com/channel/UCQMuas5RFv2kGlOKYOSSuZg" target="_blank" class="yt">
+              <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+              Univers Djolof TV — YouTube
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Les plus lus -->
+      <div class="widget">
+        <div class="widget-title">🔥 Les Plus Lus</div>
+        <div class="mini-news">
+          <h4>Marché de Dahra : les commerçants réclament la réfection des boutiques</h4>
+          <div class="meta">🕐 Hier &nbsp;·&nbsp; 842 vues</div>
+        </div>
+        <div class="mini-news">
+          <h4>Djolof : le taux de scolarisation dépasse 85% selon les chiffres officiels</h4>
+          <div class="meta">🕐 Il y a 2 jours &nbsp;·&nbsp; 731 vues</div>
+        </div>
+        <div class="mini-news">
+          <h4>Sécurité : un poste de police supplémentaire ouvert à Dahra-Keur Momar Sarr</h4>
+          <div class="meta">🕐 Il y a 3 jours &nbsp;·&nbsp; 614 vues</div>
+        </div>
+        <div class="mini-news">
+          <h4>Électrification rurale : 12 villages du Djolof reliés au réseau national</h4>
+          <div class="meta">🕐 Il y a 4 jours &nbsp;·&nbsp; 589 vues</div>
+        </div>
+      </div>
+
+      <!-- Catégories -->
+      <div class="widget">
+        <div class="widget-title">📂 Catégories</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+          <a href="#" style="text-decoration:none;"><span class="cat-badge cat-politique" style="cursor:pointer;">Politique</span></a>
+          <a href="#" style="text-decoration:none;"><span class="cat-badge cat-societe" style="cursor:pointer;">Société</span></a>
+          <a href="#" style="text-decoration:none;"><span class="cat-badge cat-economie" style="cursor:pointer;">Économie</span></a>
+          <a href="#" style="text-decoration:none;"><span class="cat-badge cat-local" style="cursor:pointer;">Local</span></a>
+          <a href="#" style="text-decoration:none;"><span class="cat-badge cat-sport" style="cursor:pointer;">Sport</span></a>
+          <a href="#" style="text-decoration:none;"><span class="cat-badge cat-culture" style="cursor:pointer;">Culture</span></a>
+          <a href="#" style="text-decoration:none;"><span class="cat-badge cat-culture" style="cursor:pointer;">Religion</span></a>
+          <a href="#" style="text-decoration:none;"><span class="cat-badge cat-economie" style="cursor:pointer;">Agriculture</span></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="margin-bottom:12px; display:inline-block;">
+        <div class="logo-main" style="color:#fff;">Univers Djolof<span>TV</span></div>
+        <div class="logo-sub">L'information au cœur du Djolof</div>
+      </a>
+      <p>Univers Djolof TV est votre source d'information locale de référence. Nous couvrons l'actualité de Dahra, du Djolof et du Sénégal avec rigueur et impartialité.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Rubriques</h4>
+      <a href="#">Politique</a>
+      <a href="#">Société</a>
+      <a href="#">Économie</a>
+      <a href="#">Sport</a>
+      <a href="#">Culture</a>
+      <a href="#">Religion</a>
+      <a href="#">Local</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:771627535">📱 77 162 75 35</a>
+      <a href="/cdn-cgi/l/email-protection#70191e161f30141a1f1c1f16111304055e1e1504">✉️ gue.udtv@gmail.com</a>
+      <a href="#">📍 Dahra, Sénégal</a>
+      <a href="https://www.facebook.com/1UDtv/directory_contact_info" target="_blank">
+        <svg style="width:14px;height:14px;fill:currentColor;vertical-align:middle;margin-right:4px;" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a href="https://www.youtube.com/channel/UCQMuas5RFv2kGlOKYOSSuZg" target="_blank">
+        <svg style="width:14px;height:14px;fill:currentColor;vertical-align:middle;margin-right:4px;" viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        YouTube
+      </a>
+      <a href="#">À propos</a>
+      <a href="#">Publicité</a>
+      <a href="#">Mentions légales</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Univers Djolof TV.net — Tous droits réservés</span>
+    <span>Fait avec ❤️ à Dahra, Sénégal</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Fade-up observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
